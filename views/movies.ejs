@@ -1,17 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="light">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    Ghibliothèque | Films
-  </title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-
-<body>
+<%- include('partials/header') %>
   <header class="container">
     <nav>
       <ul>
@@ -54,20 +41,10 @@
               <p>
                 <%= movie.description %>
               </p>
-              <a href="/movies/ID_DU_FILM" role="button">Voir la suite</a>
+              <a href="/movies/<%= movie.id %>" role="button">Voir la suite</a>
           </article>
           <% } %>
             <!-- FIN FILM -->
       </div>
     </section>
-
-  </main>
-
-  <footer class="container">
-    <small>
-      &copy; 2025 Ghibliothèque - Un site dédié aux films du Studio Ghibli
-    </small>
-  </footer>
-</body>
-
-</html>
+    <%- include('partials/footer') %>

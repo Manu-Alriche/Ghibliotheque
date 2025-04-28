@@ -14,8 +14,13 @@ app.get(`/`, (req, res) => {
   res.render("home", { moviesHome });
 });
 
-app.get(`/movie`, (req, res) => {
-  res.render("movie", { movies });
+app.get(`/movies/:id`, (req, res) => {
+  const id = parseInt(req.params.id);
+  const movie = movies.find((m) => m.id === id);
+  if (!movie) {
+    return res.status(404).render("404");
+  }
+  res.render("movie", { movie });
 });
 
 app.get(`/movies`, (req, res) => {
