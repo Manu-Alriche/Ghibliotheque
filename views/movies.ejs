@@ -40,22 +40,24 @@
 
       <div>
         <!-- DEBUT FILM -->
-        <article>
-          <img src="IMAGE_SRC" alt="TITRE_DU_FILM">
-          <hgroup>
-            <h3>
-              TITRE_DU_FILM
-            </h3>
-            <h4>
-              TITRE_ORIGINAL_DU_FILM (DATE_DE_SORTIE)
-            </h4>
-          </hgroup>
-          <p>
-            DESCRIPTION_DU_FILM
-          </p>
-          <a href="/movies/ID_DU_FILM" role="button">Voir la suite</a>
-        </article>
-        <!-- FIN FILM -->
+        <% for(movie of movies) {%>
+          <article id="movies">
+            <img src=<%=movie.image_src %> alt=<%=movie.image_src %>
+              <hgroup>
+                <h3>
+                  <%= movie.title %>
+                </h3>
+                <h4>
+                  <%= movie.original_title %>
+                </h4>
+              </hgroup>
+              <p>
+                <%= movie.description %>
+              </p>
+              <a href="/movies/ID_DU_FILM" role="button">Voir la suite</a>
+          </article>
+          <% } %>
+            <!-- FIN FILM -->
       </div>
     </section>
 
