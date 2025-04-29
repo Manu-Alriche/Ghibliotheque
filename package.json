@@ -1,29 +1,19 @@
 {
-  "name": "sb02e01_ghibliotheque-manu-alriche",
+  "name": "sb02e01_ghibliotheque-raginwald",
   "version": "1.0.0",
   "description": "Le studio Ghibli a produit des films d'animation extraordinaires, mais nous n'avons pas encore de site pour les mettre en valeur !",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/O-clock-Athenes/SB02E01_Ghibliotheque-Manu-Alriche.git"
+    "dev": "node --watch index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/O-clock-Athenes/SB02E01_Ghibliotheque-Manu-Alriche/issues"
-  },
-  "homepage": "https://github.com/O-clock-Athenes/SB02E01_Ghibliotheque-Manu-Alriche#readme",
   "dependencies": {
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.5.0",
     "ejs": "^3.1.10",
     "express": "^5.1.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.10"
   }
 }

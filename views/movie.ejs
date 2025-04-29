@@ -1,56 +1,35 @@
-<%- include('partials/header') %>
-  <header class="container">
-    <nav>
-      <ul>
-        <li>
-          <strong>
-            <a href="/" class="contrast">
-              <img src="/img/ponyo.png" alt="Logo Ghibliothèque" class="logo">
-              Ghibliothèque
-            </a>
-          </strong>
-        </li>
-      </ul>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/movies">Films</a></li>
-      </ul>
-    </nav>
-  </header>
+<%- include("partials/header", { title: `${appName} | ${movie.title}` }) %>
 
-  <main class="container">
-    <article>
-      <div class="grid">
+  <article>
+    <div class="grid">
+      <div>
+        <hgroup>
+          <h1>
+            <%= movie.title %>
+          </h1>
+          <h2>
+            <%= movie.original_title %> (<%= movie.release_date %>)
+          </h2>
+        </hgroup>
+
+        <p>
+          <strong>Durée:</strong>
+          <%= formatDuration(movie.duration) %>
+        </p>
+
         <div>
-
-          <hgroup>
-            <h1>
-              <%= movie.title %>
-            </h1>
-            <h2>
-              <%= movie.original_title %> (<%= movie.release_date %>)
-            </h2>
-          </hgroup>
-
-          <p><strong>Durée:</strong>
-            <%= movie.duration %>
-          </p>
-
-          <div>
-            <img src=<%=movie.image_src %> alt=<%= movie.title %> style="width: 100%; height: auto; border-radius:
-              5px;">
-          </div>
-
-          <h3>
-            Synopsis
-          </h3>
-          <p>
-            <%=movie.description %>
-          </p>
-
-          <a href="/movies" role="button" class="secondary">Retour à la liste des movies</a>
-
+          <img src="<%= movie.image_src %>" alt="<%= movie.title %>"
+            style="width: 100%; height: auto; border-radius: 5px;">
         </div>
+
+        <h3>Synopsis</h3>
+        <p>
+          <%= movie.description %>
+        </p>
+
+        <a href="/movies" role="button" class="secondary">Retour à la liste des films</a>
       </div>
-    </article>
-    <%- include('partials/footer') %>
+    </div>
+  </article>
+
+  <%- include("partials/footer") %>

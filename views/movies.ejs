@@ -1,50 +1,30 @@
-<%- include('partials/header') %>
-  <header class="container">
-    <nav>
-      <ul>
-        <li>
-          <strong>
-            <a href="/" class="contrast">
-              <img src="/img/ponyo.png" alt="Logo Ghibliothèque" class="logo">
-              Ghibliothèque
-            </a>
-          </strong>
-        </li>
-      </ul>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/movies">Films</a></li>
-      </ul>
-    </nav>
-  </header>
+<%- include("partials/header", { title: `${appName} | Films` }) %>
 
-  <main class="container">
-    <section>
-      <hgroup>
-        <h1>Tous les films</h1>
-        <h2>Explorez la collection complète des films du Studio Ghibli</h2>
-      </hgroup>
+<section>
+  <hgroup>
+    <h1>Tous les films</h1>
+    <h2>Explorez la collection complète des films du Studio Ghibli</h2>
+  </hgroup>
 
-      <div>
-        <!-- DEBUT FILM -->
-        <% for(movie of movies) {%>
-          <article id="movies">
-            <img src=<%=movie.image_src %> alt=<%=movie.image_src %>
-              <hgroup>
-                <h3>
-                  <%= movie.title %>
-                </h3>
-                <h4>
-                  <%= movie.original_title %>
-                </h4>
-              </hgroup>
-              <p>
-                <%= movie.description %>
-              </p>
-              <a href="/movies/<%= movie.id %>" role="button">Voir la suite</a>
-          </article>
-          <% } %>
-            <!-- FIN FILM -->
-      </div>
-    </section>
-    <%- include('partials/footer') %>
+  <div>
+    <% movies.forEach(movie => { %>
+      <article>
+        <img src="<%= movie.image_src %>" alt="<%= movie.title %>">
+        <hgroup>
+          <h3>
+            <%= movie.title %>
+          </h3>
+          <h4>
+            <%= movie.original_title %> (<%= movie.release_date %>)
+          </h4>
+        </hgroup>
+        <p>
+          <%= truncateText(movie.description) %>
+        </p>
+        <a href="/movies/<%= movie.id %>" role="button">Voir la suite</a>
+      </article>
+    <% }); %>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

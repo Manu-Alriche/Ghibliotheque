@@ -1,30 +1,16 @@
-<%- include('partials/header') %>
-  <header class="container">
-    <nav>
-      <ul>
-        <li>
-          <strong>
-            <a href="/" class="contrast">
-              <img src="/img/ponyo.png" alt="Logo Ghibliothèque" class="logo">
-              Ghibliothèque
-            </a>
-          </strong>
-        </li>
-      </ul>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/movies">Films</a></li>
-      </ul>
-    </nav>
-  </header>
+<%- include("partials/header", { title: `${appName} | Page non trouvée` }) %>
 
-  <main class="container">
-    <article class="text-center">
-      <hgroup>
-        <h1>404</h1>
-        <h2>Page non trouvée</h2>
-      </hgroup>
+<article class="text-center">
+  <hgroup>
+    <h1>404</h1>
+    <h2>Page non trouvée</h2>
+  </hgroup>
 
-      <a href="/" role="button">Retour à l'accueil</a>
-    </article>
-    <%- include('partials/footer') %>
+  <% if (typeof message !== 'undefined') { %>
+    <p><%= message %></p>
+  <% } %>
+
+  <a href="/" role="button">Retour à l'accueil</a>
+</article>
+
+<%- include("partials/footer") %>

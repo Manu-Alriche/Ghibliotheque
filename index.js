@@ -1,32 +1,63 @@
+import dayjs from "dayjs";
+import duration from "dayjs/plugin/duration.js";
 import express from "express";
 import movies from "./data/movies.js";
+import homeRouter from "./routes/home.routes.js";
+import moviesRouter from "./routes/movies.routes.js";
+import directorRouter from "./routes/director.routes.js";
+
+import "dotenv/config";
+
+// Configuration de dayjs
+dayjs.extend(duration);
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 
+// Configuration du moteur de template EJS
 app.set("view engine", "ejs");
 app.set("views", "./views");
 
-app.use(express.static("./public"));
+// Vérification des données
+console.log(`${movies.length} films chargés`);
 
-app.get(`/`, (req, res) => {
-  const moviesHome = movies.slice(0, 3);
-  res.render("home", { moviesHome });
-});
+// Configuration des fichiers statiques
+app.use(express.static("public"));
 
-app.get(`/movies/:id`, (req, res) => {
-  const id = parseInt(req.params.id);
-  const movie = movies.find((m) => m.id === id);
-  if (!movie) {
-    return res.status(404).render("404");
+// On crée une variable contenant le nombre total de films disponibles.
+// On la veut dans toutes les vues, on va donc la rendre globale => évite de rechercher ce nombre et de le passer en
+// paramètre de render ou include 12000 fois.
+app.locals.moviesCount = movies.length;
+
+app.locals.appName = process.env.APP_NAME;
+
+// Helper pour formater la durée des films
+app.locals.formatDuration = (minutes) => {
+  return dayjs.duration(minutes, "minutes").format("H:mm");
+};
+
+// Helper pour tronquer le texte
+app.locals.truncateText = (text, length = 100) => {
+  if (text.length <= length) {
+    return text;
   }
-  res.render("movie", { movie });
+
+  return text.slice(0, length) + "...";
+};
+
+// On branche les routers avec l'app express
+app.use("/", homeRouter);
+app.use("/movies", moviesRouter);
+app.use("/director", directorRouter);
+
+// APRÈS les routes, on peut créer un Middleware de gestions des pages 404
+app.use((req, res) => {
+  res.status(404).render("404", {
+    message: `La page "${req.url}" n'existe pas.`,
+  });
 });
 
-app.get(`/movies`, (req, res) => {
-  res.render("movies", { movies });
-});
-
+// Démarrage du serveur
 app.listen(port, () => {
-  console.log(`http://localhost:${port}`);
+  console.log(`Serveur démarré sur ${process.env.APP_URL}`);
 });

@@ -1,60 +1,42 @@
-<%- include('partials/header') %>
-  <header class="container">
-    <nav>
-      <ul>
-        <li>
-          <strong>
-            <a href="/" class="contrast">
-              <img src="./img/ponyo.png" alt="Logo Ghibliothèque" class="logo">
-              Ghibliothèque
-            </a>
-          </strong>
-        </li>
-      </ul>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/movies">Films</a></li>
-      </ul>
-    </nav>
-  </header>
+<%- include("partials/header", { title: appName }) %>
 
-  <main class="container">
-    <section class="hero">
-      <hgroup>
-        <h1>Bienvenue à la Ghibliothèque</h1>
-        <h2>Découvrez l'univers magique des films du Studio Ghibli</h2>
-      </hgroup>
-      <p>Le Studio Ghibli est un studio d'animation japonais fondé en 1985 par Hayao Miyazaki, Isao Takahata et Toshio
-        Suzuki. Connu pour ses films d'animation de haute qualité, ses histoires captivantes et ses personnages
-        mémorables, le Studio Ghibli a produit certains des films d'animation les plus acclamés au monde.</p>
-    </section>
+<section class="hero">
+  <hgroup>
+    <h1>Bienvenue à la Ghibliothèque</h1>
+    <h2>Découvrez l'univers magique des films du Studio Ghibli</h2>
+  </hgroup>
+  <p>Le Studio Ghibli est un studio d'animation japonais fondé en 1985 par Hayao Miyazaki, Isao Takahata et Toshio
+    Suzuki. Connu pour ses films d'animation de haute qualité, ses histoires captivantes et ses personnages
+    mémorables, le Studio Ghibli a produit certains des films d'animation les plus acclamés au monde.</p>
+</section>
 
-    <section>
-      <h2>Films à découvrir</h2>
-      <div class="grid">
-        <!-- DEBUT FILM  -->
-        <% for(movie of moviesHome) {%>
-          <article id="movies">
-            <img src=<%=movie.image_src %> alt=<%=movie.image_src %>
-              <hgroup>
-                <h3>
-                  <%= movie.title %>
-                </h3>
-                <h4>
-                  <%= movie.original_title %>
-                </h4>
-              </hgroup>
-              <p>
-                <%= movie.description %>
-              </p>
-              <a href="/movies/<%=movie.id %>" role="button">Voir la suite</a>
-          </article>
-          <% } %>
-            <!-- FIN FILM  -->
-      </div>
+<section>
+  <h2>Films à découvrir</h2>
+  <div class="grid">
 
-      <div class="text-center" style="margin-top: 2rem;">
-        <a href="/movies" role="button" class="secondary">Voir tous les films</a>
-      </div>
-    </section>
-    <%- include('partials/footer') %>
+    <% movies.forEach(movie => { %>
+      <article>
+        <img src="<%= movie.image_src %>" alt="<%= movie.title %>">
+        <hgroup>
+          <h3>
+            <%= movie.title %>
+          </h3>
+          <h4>
+            <%= movie.original_title %> (<%= movie.release_date %>)
+          </h4>
+        </hgroup>
+        <p>
+          <%= truncateText(movie.description) %>
+        </p>
+        <a href="/movies/<%= movie.id %>" role="button" class="mt-auto">Voir la suite</a>
+      </article>
+    <% }); %>
+
+  </div>
+
+  <div class="text-center" style="margin-top: 2rem;">
+    <a href="/movies" role="button" class="secondary">Voir tous les films</a>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
