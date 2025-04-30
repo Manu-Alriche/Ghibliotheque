@@ -2,6 +2,21 @@ import movies from "../data/movies.js";
 
 const directorController = {
   index: (req, res) => {
+    const directorsCount = {};
+
+    movies.forEach((movie) => {
+      const name = movie.director;
+      if (directorsCount[name]) {
+        directorsCount[name]++;
+      } else {
+        directorsCount[name] = 1;
+      }
+    });
+
+    res.json(directorsCount);
+  },
+
+  show: (req, res) => {
     const director = req.params.directorName;
     const directorMovies = movies.filter(
       (movie) => movie.director === director
