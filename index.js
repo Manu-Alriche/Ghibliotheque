@@ -4,7 +4,7 @@ import express from "express";
 import movies from "./data/movies.js";
 import homeRouter from "./routes/home.routes.js";
 import moviesRouter from "./routes/movies.routes.js";
-import directorRouter from "./routes/director.routes.js";
+import directorsRouter from "./routes/directors.routes.js";
 
 import "dotenv/config";
 
@@ -48,7 +48,7 @@ app.locals.truncateText = (text, length = 100) => {
 // On branche les routers avec l'app express
 app.use("/", homeRouter);
 app.use("/movies", moviesRouter);
-app.use("/director", directorRouter);
+app.use("/directors", directorsRouter);
 
 // APRÈS les routes, on peut créer un Middleware de gestions des pages 404
 app.use((req, res) => {
