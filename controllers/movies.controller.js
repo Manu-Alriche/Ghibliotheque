@@ -31,7 +31,9 @@ const moviesController = {
     res.render("movies", { movies: recent });
   },
 
+  
   director: (req, res) => {
+    // Filter les films des directeurs
     const director = req.params.directorName;
     const directorMovies = movies.filter(
       (movie) => movie.director === director

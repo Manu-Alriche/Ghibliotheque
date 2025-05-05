@@ -45,6 +45,18 @@ app.locals.truncateText = (text, length = 100) => {
   return text.slice(0, length) + "...";
 };
 
+app.use((req, res, next) => {
+  // Code pour journaliser les informations
+  const date = new Date().toISOString();
+  const ip = req.ip;
+  const path = req.originalUrl;
+
+  console.log(`[${date}] Visiteur IP: ${ip} a accédé à ${path}`);
+
+  // Important : n'oubliez pas d'appeler next() pour passer au middleware suivant !
+  next();
+});
+
 // On branche les routers avec l'app express
 app.use("/", homeRouter);
 app.use("/movies", moviesRouter);
