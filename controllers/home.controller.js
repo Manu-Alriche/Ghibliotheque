@@ -1,7 +1,3 @@
-// Ce controller est un objet qui va contenir des méthodes qui seront liées à certaines routes.
-// Pour la homepage, on a juste une route vers la page d'accueil : GET /
-// Il va nous falloir une methode pour cette route.
-
 import movies from "../data/movies.js";
 
 const homeController = {

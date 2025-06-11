@@ -53,16 +53,15 @@ app.use((req, res, next) => {
 
   console.log(`[${date}] Visiteur IP: ${ip} a accédé à ${path}`);
 
-  // Important : n'oubliez pas d'appeler next() pour passer au middleware suivant !
   next();
 });
 
-// On branche les routers avec l'app express
+// Les routers avec l'app express
 app.use("/", homeRouter);
 app.use("/movies", moviesRouter);
 app.use("/directors", directorsRouter);
 
-// APRÈS les routes, on peut créer un Middleware de gestions des pages 404
+// Un Middleware de gestions des pages 404
 app.use((req, res) => {
   res.status(404).render("404", {
     message: `La page "${req.url}" n'existe pas.`,
