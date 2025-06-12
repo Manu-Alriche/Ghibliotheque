@@ -19,3 +19,7 @@ Créons ensemble un site de présentation élégant pour ces merveilleux films d
 - 🔍 Étape 7 : Création de la route paramétrée.
 
 - ⚙️ Étape 8 : Gestion des erreurs pour la route paramétrée.
+
+## Résultat
+
+![Ghibliotheque](./public/img/ghibliotheque.png)
